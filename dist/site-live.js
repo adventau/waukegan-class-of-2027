@@ -183,15 +183,24 @@
   const isGallery = /^\/gallery\/?$/.test(path);
   const isHome = path === '/' || path === '/index.html';
   if (isGallery || isHome) {
+    // Homepage strip: up to five photos, an "add yours" tile, and a short note when there is room left over.
+    const homeGrid = isHome && document.querySelector('#home-photos');
+    const fillHome = (photos, total) => {
+      if (!homeGrid) return;
+      const add = '<a class="rf-photo-add" href="/submit/photo"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>Add yours</a>';
+      const tiles = photos.slice(0, 5).map((p, i) => `<a class="rf-photo" style="--i:${i}" href="/gallery"><img src="/api/photo/${esc(p.id)}" alt="${esc(p.caption || 'Class photo')}" loading="lazy"></a>`);
+      const spare = (3 - ((tiles.length + 1) % 3)) % 3;
+      let note = '';
+      if (!tiles.length) note = '<div class="rf-photo-note"><b>The gallery is empty on purpose.</b><span>Senior Night, spirit days, the hallway at 7:40 AM. If it happened this year, it belongs here.</span></div>';
+      else if (spare === 2) note = `<div class="rf-photo-note"><b>${total} photo${total === 1 ? '' : 's'} so far.</b><span>Yours could be next. Every photo is checked by the site team first.</span></div>`;
+      else if (spare === 1) note = `<div class="rf-photo-note rf-photo-count"><b>${total}</b><span>photo${total === 1 ? '' : 's'} so far</span></div>`;
+      homeGrid.innerHTML = tiles.join('') + add + note;
+      homeGrid.dataset.state = 'ready';
+    };
     api('/api/photos').then(({ photos }) => {
-      if (!photos?.length) return;
+      if (!photos?.length) { fillHome([], 0); return; }
       const viewable = photos.filter((p) => p.type !== 'image/heic');
-      if (isHome) {
-        const grid = document.querySelector('[data-sw="photos"] .grid');
-        if (!grid) return;
-        grid.innerHTML = viewable.slice(0, 6).map((p) => `<div><a class="card-hover block overflow-hidden rounded-2xl border border-line" href="/gallery"><img src="/api/photo/${esc(p.id)}" alt="${esc(p.caption || 'Class photo')}" loading="lazy" class="aspect-square w-full object-cover"></a></div>`).join('');
-        return;
-      }
+      if (isHome) { fillHome(viewable, viewable.length); return; }
       const q = new URLSearchParams(location.search);
       const ev = q.get('event');
       const month = q.get('month');
@@ -219,7 +228,7 @@
       const months = [...new Set(viewable.map((p) => String(p.date).slice(0, 7)))].sort().reverse();
       if (navs[0]) navs[0].innerHTML = pills('event', events, label, 'All');
       if (navs[1]) navs[1].innerHTML = pills('month', months, (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }), 'Any');
-    }).catch(() => {});
+    }).catch(() => fillHome([], 0));
   }
 
   // ---- Class News posts written on the admin page ----

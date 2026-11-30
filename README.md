@@ -79,6 +79,7 @@ The demo deliberately disables form controls marked as previews. Some pages use 
 | index.html, senior-home.js | Homepage layout, copy, first visit, break clock, event previews |
 | demo.css, center-menu.css, demo.js | Site styling, responsive header, shared menus, demo form behavior |
 | theme-init.js, theme.css | Initial saved appearance and mode-specific colors |
+| refresh.css, refresh.js, fonts/ | Current site-wide design layer: colors, type, header, menu, phone dock, footer, homepage sections and animations |
 | events/index.html, events-view.js, events-layout.css, school-calendar.js | Monthly event list, link handling, source records and layout |
 | sports/index.html, sports-cards.css, sports-data.js, sports-view.js | Team order, fixture data, independent level selectors and later games |
 | graduation/index.html, graduation/countdown.js, graduation/countdown.css | Commencement details and countdown presentation |

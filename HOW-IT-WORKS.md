@@ -11,6 +11,9 @@
 |---|---|
 | `dist/` | The website pages, styles, images and scripts |
 | `dist/site-live.js` | Connects pages to the server: forms, approved photos, switches, visit counts, error reports |
+| `dist/refresh.css` | The site-wide look: colors, fonts, header, menu, phone dock, footer, homepage, and all motion. Loaded last on every page |
+| `dist/refresh.js` | Entrance animations as you scroll, header and dock behavior. Purely decorative; pages work without it |
+| `dist/fonts/` | Fraunces (headings) and Plus Jakarta Sans (text), served from the site itself |
 | `dist/admin/` | The admin page (only served to the signed-in admin) |
 | `functions/` | Server code that runs on Cloudflare (`/api/*` and the `/admin` lock) |
 | `lib/` | Shared server code: sign-in, forms, editable content |

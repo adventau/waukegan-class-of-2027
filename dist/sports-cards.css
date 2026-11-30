@@ -2,7 +2,7 @@
 .athletics{width:min(92%,66rem);margin:auto;padding:3rem 0 5rem}
 .sports-title{display:flex;align-items:center;gap:1.3rem}.sports-title img{width:clamp(4rem,9vw,6rem);border-radius:50%}
 .athletics small{display:block;color:#ffd972;font-size:.82rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
-.sports-title h1,.athletics h2,.fixture-row h4{font:normal clamp(2.6rem,6vw,5rem)/1.12 Georgia,serif}
+.sports-title h1,.athletics h2,.fixture-row h4{font:normal clamp(2.6rem,6vw,5rem)/1.12 var(--font-display),Georgia,serif}
 .athletics nav{display:flex;gap:1.4rem;margin:1.65rem 0;border-bottom:1px solid #503f59;padding-bottom:1rem}.athletics nav a,.athletics summary{color:#ffda78;font-weight:700;cursor:pointer}
 .athletics section{scroll-margin-top:5rem;margin-top:2.5rem}.athletics h2{font-size:2.15rem;margin-bottom:1rem}
 .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
