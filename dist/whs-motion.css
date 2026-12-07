@@ -90,10 +90,15 @@ body > header :is(a, button):focus-visible, .whs-dock a:focus-visible {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 6% 0 auto;
+  width: clamp(10rem, 34vw, 28rem);
+  max-height: 94%;
+  aspect-ratio: 1;
+  margin-block: auto;
   pointer-events: none;
-  background: linear-gradient(90deg,#1b102a 3%,transparent 80%),url("/images/seniors-emblem.webp") right 9% center / clamp(10rem, 34vw, 28rem) auto no-repeat;
-  opacity: .28;
+  background: url("/images/seniors-emblem.webp") center / contain no-repeat;
+  mask-image: radial-gradient(circle closest-side,#000 90%,transparent 100%);
+  opacity: .31;
 }
 .whs-home .mast .school-name { color: #f4d288; font-size: clamp(.67rem, 1.4vw, .9rem); }
 .whs-home .mast h1 { font: 800 clamp(2.5rem,7vw,6.7rem)/.99 system-ui,sans-serif; letter-spacing: -.07em; }
@@ -128,15 +133,15 @@ body > header :is(a, button):focus-visible, .whs-dock a:focus-visible {
   background: linear-gradient(135deg, #512484, #241335);
   box-shadow: 0 5px 16px #160d2a19;
 }
-#main .whs-tile:nth-child(2) { background: linear-gradient(135deg,#154a39,#122a33); }
-#main .whs-tile:nth-child(3) { background: linear-gradient(135deg,#543744,#2d193c); }
+#main .whs-tile-group:nth-child(2) .whs-tile { background: linear-gradient(135deg,#154a39,#122a33); }
+#main .whs-tile-group:nth-child(3) .whs-tile { background: linear-gradient(135deg,#543744,#2d193c); }
 .whs-tile svg { color: #f8da8d; }
 .whs-tile strong { display:block; font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing:-.025em; }
 .whs-tile small { display:block; margin-top:.2rem; color: #f4ecff; font-size:.84rem; line-height:1.4; }
 .whs-home #clock strong, .commencement-card time { font-variant-numeric: tabular-nums; }
 #game-day-board { border-radius: 0 0 1rem 1rem; }
 @media (max-width: 580px) {
-  .whs-home .mast::after { background-position: center, right -.5rem top 1.5rem; opacity: .16; }
+  .whs-home .mast::after { inset: .7rem -.6rem auto auto; width: 12.5rem; margin: 0; opacity: .19; }
   .whs-tiles { grid-auto-columns: minmax(9rem, 62%); grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; padding: .25rem .3rem .65rem; margin-inline: -.3rem; }
   .whs-tile { scroll-snap-align: start; }
 }
