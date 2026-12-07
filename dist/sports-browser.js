@@ -78,7 +78,7 @@
   function displayHash() {
     const hash = location.hash.slice(1);
     if (Object.hasOwn(groups,hash)) { setGroup(hash); return true; }
-    if (!hash.startsWith('game-')) return false;
+    if (!hash) return false;
     for (const [division, fixtures] of Object.entries(sources)) {
       for (const [name, games] of Object.entries(fixtures)) {
         const game = games.find(item=>item[4]===hash);
