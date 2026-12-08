@@ -24,15 +24,19 @@ function updateCalendar(now, today) {
     const hour = Number(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Chicago'}).format(noon));
     target = noon.getTime() - hour * 3600000;
   }
-  const list = document.querySelector('#event-list');
+  const list = document.querySelector('#home-event-rows');
   list.replaceChildren();
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'});
+  const weekday = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long'});
   for (const event of upcoming.slice(0,3)) {
-    const [start,title,url] = event;
-    const i = new Date(start).getUTCMonth() % 4;
-    const isGame = games.includes(event);
+    const [start,name,url,note] = event;
+    const date = new Date(start+'T12:00:00Z');
+    const display = Object.fromEntries(parts.formatToParts(date).map(({type,value})=>[type,value]));
+    const title = name==='SPIRIT WEEK' ? 'Spirit Week' : name;
     const card = document.createElement('a');
     card.href = url;
-    card.innerHTML = '<div class="poster tone-'+i+'" aria-hidden="true"><i>'+(isGame ? '🏀' : '◇')+'</i><b>'+escapeText(title)+'</b></div><div class="event-info"><time datetime="'+start+'">'+longDate.format(new Date(start+'T12:00:00Z'))+'</time><h3>'+escapeText(title)+'</h3><p>'+escapeText(event[3] || '')+'</p><strong>View details</strong></div>';
+    card.className = 'home-event-row';
+    card.innerHTML = '<time datetime="'+escapeText(start)+'" aria-label="'+escapeText(longDate.format(date))+'" class="home-event-date"><span>'+escapeText(display.month)+'</span><strong>'+escapeText(display.day)+'</strong></time><span class="home-event-info"><span class="home-event-title">'+escapeText(title)+'</span><span class="home-event-meta">'+escapeText([weekday.format(date),note].filter(Boolean).join(' · '))+'</span></span><span class="home-event-next" aria-hidden="true">›</span>';
     list.append(card);
   }
   if (!upcoming.length) list.textContent = 'New event dates are pending.';
