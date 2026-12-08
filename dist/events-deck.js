@@ -1,0 +1,159 @@
+(() => {
+  const group = new URLSearchParams(location.search).get('group');
+  if (group === 'winter' || group === 'basketball') { location.replace('/sports/'); return; }
+  const agenda = document.getElementById('events-agenda');
+  if (!agenda || typeof schoolCalendar === 'undefined') return;
+  const byId = id => document.getElementById(id);
+  const TZ = 'America/Chicago';
+  const now = new Date();
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:TZ}).format(now);
+  const currentMonth = today.slice(0,7);
+  const format = (iso, options) => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...options}).format(new Date(iso+'T12:00:00Z'));
+  const dayAfter = iso => {
+    const d = new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10);
+  };
+  const monthAt = (month,shift) => {
+    const [y,m] = month.split('-').map(Number);
+    return new Date(Date.UTC(y,m-1+shift,1)).toISOString().slice(0,7);
+  };
+  const dayName = iso => format(iso,{weekday:'short',month:'short',day:'numeric'});
+  const dateRange = e => e.start === e.end ? dayName(e.start) : dayName(e.start)+' – '+dayName(e.end);
+  const rows = schoolCalendar.filter(row => /^\d{4}-\d{2}-\d{2}$/.test(row[0])).map(([start,name,url,notes,end],i) => {
+    const link = String(url || '');
+    const id = link.match(/#([a-zA-Z0-9_-]+)$/)?.[1] || 'ev-'+i;
+    const sourceTitle = String(name || '').replace(/\s+/g,' ').trim();
+    const title = sourceTitle.length > 13 && sourceTitle === sourceTitle.toUpperCase() ? sourceTitle.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()) : sourceTitle;
+    return {start,end:/^\d{4}-\d{2}-\d{2}$/.test(end) && end>start ? end : start,title,notes:String(notes||'').trim(),id,link};
+  }).filter(e=>e.title).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title));
+  const stage = byId('event-stage'), dayTitle = byId('deck-title');
+  const list = byId('agenda-rows'), announce = byId('agenda-status');
+  const prev = byId('agenda-prev'), next = byId('agenda-next');
+  const dates = [...new Set(rows.map(e=>e.start))];
+  if (rows.some(e=>e.start<today && e.end>=today) && !dates.includes(today)) dates.push(today);
+  dates.sort();
+  let index=dates.findIndex(iso=>iso>=today);
+  if(index<0) index=Math.max(0,dates.length-1);
+
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  function dateStamp(iso, label) {
+    const time = el('time');
+    time.dateTime = iso;
+    time.setAttribute('aria-label',dayName(iso));
+    time.append(el('span',format(iso,label === 'month' ? {month:'short'} : {weekday:'short'})),el('strong',format(iso,{day:'numeric'})));
+    return time;
+  }
+  const clockToken = /\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b/gi;
+  function eventTimes(notes) {
+    return [...notes.matchAll(clockToken)].flatMap(([,hour,minute,half]) => +hour>0 && +hour<=12 && +(minute||0)<60
+      ? [((+hour%12)+(half.toUpperCase()==='PM'?12:0))*60+ +(minute||0)] : []);
+  }
+  function calendarRange(e) {
+    const times = eventTimes(e.notes);
+    const ymd = d => d.replace(/-/g,'');
+    const timestamp = n => ymd(e.start)+'T'+String(Math.floor(n/60)).padStart(2,'0')+String(n%60).padStart(2,'0')+'00';
+    if (e.start===e.end && times.length) {
+      const end = times[1] > times[0] ? times[1] : undefined;
+      return {timed:true,start:timestamp(times[0]),end:end===undefined ? '' : timestamp(end)};
+    }
+    return {timed:false,start:ymd(e.start),end:ymd(dayAfter(e.end))};
+  }
+  function download(e) {
+    const range = calendarRange(e);
+    const safe = s => s.replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+    const field = range.timed ? ';TZID='+TZ : ';VALUE=DATE';
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WHS27//School Events//EN','BEGIN:VEVENT',
+      'UID:'+e.id+'-'+e.start+'@whs27.com','DTSTAMP:'+stamp,'DTSTART'+field+':'+range.start,
+      ...(range.end ? ['DTEND'+field+':'+range.end] : []),'SUMMARY:'+safe(e.title),
+      ...(e.notes ? ['DESCRIPTION:'+safe(e.notes)] : []),'URL:https://whs27.com/events/#'+e.id,'END:VEVENT','END:VCALENDAR',''];
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+    const handle = el('a'); handle.href = url; handle.download = e.id+'.ics';
+    document.body.append(handle); handle.click(); handle.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  function rowItem(e) {
+    const item = el('li','','agenda-row'); item.id = e.id;
+    const disclosure = el('details');
+    const hit = el('summary');
+    const desc = el('span');
+    const current = e.start<=today && e.end>=today ? (e.start===e.end?'Today':'In progress') : '';
+    const notesTime = e.notes.match(clockToken)?.[0];
+    desc.append(el('span',e.title,'agenda-title'),el('span',[dateRange(e),notesTime,current].filter(Boolean).join(' · '),'agenda-meta'));
+    const chevron = el('span','','agenda-expand'); chevron.setAttribute('aria-hidden','true');
+    hit.append(dateStamp(e.start,'day'),desc,chevron);
+    const detail = el('div','','agenda-detail');
+    detail.append(el('p',e.notes || 'No additional time or venue has been posted.'));
+    const actions = el('div','','agenda-actions');
+    if (/^\/events\/[a-zA-Z0-9-]+\/?$/.test(e.link)) {
+      const internal = el('a','Event details'); internal.href = e.link; actions.append(internal);
+    }
+    const ico = el('button','Download calendar event'); ico.type = 'button'; ico.addEventListener('click',()=>download(e));
+    actions.append(ico);
+    const range = calendarRange(e);
+    if (range.end) {
+      const query = new URLSearchParams({action:'TEMPLATE',text:e.title,dates:range.start+'/'+range.end,details:e.notes});
+      if (range.timed) query.set('ctz',TZ);
+      const google = el('a','Google Calendar');
+      google.href = 'https://calendar.google.com/calendar/render?'+query;
+      google.target = '_blank'; google.rel = 'noopener'; actions.append(google);
+    }
+    detail.append(actions);
+    disclosure.append(hit,detail); item.append(disclosure);
+    return item;
+  }
+  function eventList(entries) {
+    const ol = el('ol','','agenda-list');
+    ol.append(...entries.map(rowItem));
+    return ol;
+  }
+  function render(target, step=0) {
+    const date=dates[index], featured=dates.findIndex(iso=>iso>=today);
+    const entries=rows.filter(e=>e.start===date || (date===today && e.start<date && e.end>=date));
+    byId('deck-context').textContent=date===today?'Today':index===featured?'Coming up':date<today?'Past events':'On the calendar';
+    byId('deck-day').textContent=date?format(date,{day:'numeric'}):'';
+    dayTitle.textContent=date?format(date,{weekday:'long',month:'short',day:'numeric'}):'No dates posted';
+    list.replaceChildren(entries.length ? eventList(entries) : el('p','Check back for new dates.','deck-empty'));
+    announce.textContent=dayTitle.textContent+'. '+entries.length+' '+(entries.length===1?'event':'events')+'.';
+    prev.setAttribute('aria-disabled',String(index<=0));
+    next.setAttribute('aria-disabled',String(index>=dates.length-1));
+    if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof stage.animate==='function') {
+      stage.getAnimations().forEach(animation=>animation.cancel());
+      stage.animate([{opacity:.65,transform:'translateX('+step*11+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+    }
+    if(target) {
+      const detail=byId(target.id)?.querySelector('details');
+      if(detail){detail.open=true;detail.querySelector('summary').focus();}
+    }
+  }
+  function move(step) {
+    if(index+step<0 || index+step>=dates.length) return;
+    if(location.hash) history.replaceState(history.state,'',location.pathname+location.search);
+    index+=step;render(null,step);
+  }
+  function reveal() {
+    let id;
+    try{id=decodeURIComponent(location.hash.slice(1));}catch{return false;}
+    const target=rows.find(e=>e.id===id);
+    if(!target)return false;
+    index=dates.indexOf(target.start);render(target);return true;
+  }
+  prev.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  let touch;
+  stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
+  stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!touch||e.changedTouches.length!==1)return;
+    const point=e.changedTouches[0], dx=point.clientX-touch.clientX,dy=point.clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>=55 && Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
+  },{passive:true});
+  agenda.hidden=false;
+  if(!reveal())render();
+  addEventListener('hashchange',reveal);
+})();
