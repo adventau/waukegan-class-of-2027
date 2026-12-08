@@ -1,0 +1,159 @@
+/* Glass and motion layer for the public WHS27 site. */
+:root[data-whs-glass] {
+  --canvas:#f4f2fa; --glass:rgba(255,255,255,.76); --glass-strong:#fcfbff;
+  --rim:rgba(80,48,112,.22); --shine:#fff; --accent:#502883; --focus:#572ca0;
+  --wash-a:#d8c6f7; --wash-b:#cceddf; --lift:0 16px 42px -22px #3e285572;
+  --hero-wash:#ddc6fa; --type:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+:root[data-whs-glass][data-theme=dark] {
+  --canvas:#110e1b; --glass:rgba(34,28,50,.89); --glass-strong:#272035;
+  --rim:rgba(215,192,244,.24); --shine:#ffffff27; --accent:#dfc8ff; --focus:#eedbff;
+  --wash-a:#382356; --wash-b:#15372e; --lift:0 16px 42px -22px #000b; --hero-wash:#39244f;
+}
+html[data-whs-glass] body { background: radial-gradient(ellipse at 10% 0%,var(--wash-a),transparent 45rem),radial-gradient(ellipse at 100% 15%,var(--wash-b),transparent 34rem),var(--canvas); color:var(--ink); font-family:var(--type); }
+html[data-whs-glass] #main { background:transparent; color:var(--ink); }
+html[data-whs-glass] :is(button,summary) { touch-action:manipulation; }
+html[data-whs-glass] :is(a,button,input,select,textarea,summary):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+html[data-whs-glass] body>header { border-color:var(--rim); background:var(--glass); -webkit-backdrop-filter:blur(20px) saturate(155%); backdrop-filter:blur(20px) saturate(155%); }
+html[data-whs-glass] body>header>.wrap,html[data-whs-glass] footer>.wrap { max-width:82rem; }
+html[data-whs-glass] footer { background:var(--glass); border-color:var(--rim); }
+html[data-whs-glass] .demo-menu { background:var(--glass-strong); border:1px solid var(--rim); border-radius:1.35rem; box-shadow:var(--lift); }
+html[data-whs-glass] .site-banner { background:#ffe6a0; color:#2d1d3d; }
+html[data-whs-glass] .whs-dock {
+  inset-inline:max(.55rem,env(safe-area-inset-left)) max(.55rem,env(safe-area-inset-right));
+  bottom:max(.5rem,env(safe-area-inset-bottom)); padding:0!important;
+  border:1px solid var(--rim); border-radius:1.6rem; background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 var(--shine),var(--lift);
+}
+html[data-whs-glass] .whs-dock a { min-height:56px; border-radius:1.2rem; }
+html[data-whs-glass] .whs-dock a[aria-current] { color:var(--accent); }
+html[data-whs-glass] .whs-dock a[aria-current]>span { background:color-mix(in srgb,var(--accent) 15%,transparent); }
+html[data-whs-glass] #main { --shell:min(94%,78rem); }
+html[data-whs-glass] #main>section.wrap { width:var(--shell); max-width:none; padding-inline:0; }
+html[data-whs-glass] :is(.events-hub,.athletics) { width:var(--shell); padding-block-start:1.15rem; }
+html[data-whs-glass] #main>section.whs-page-lead { margin-block-start:1.15rem; padding:clamp(1.35rem,5.5vw,4.6rem); }
+.whs-page-lead {
+  position:relative; isolation:isolate; min-width:0; min-height:clamp(12rem,26vw,19rem);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  gap:.35rem; padding:clamp(1.35rem,5.5vw,4.6rem);
+  border-radius:clamp(1.4rem,3.5vw,2.5rem); border:1px solid var(--rim);
+  background:linear-gradient(145deg,var(--glass-strong),transparent 92%),var(--hero-wash);
+  box-shadow:inset 0 1px 0 var(--shine),var(--lift);
+}
+.whs-page-lead::after {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(ellipse at 100% 0%, color-mix(in srgb,var(--wash-a) 84%,transparent),transparent 65%);
+}
+.whs-page-lead :is(p,span).kicker,.whs-page-lead>.whs-eyebrow,.whs-page-lead small { color:var(--accent); }
+html[data-whs-glass] #main .whs-page-lead h1 {
+  font:800 clamp(2.25rem,6.6vw,5.55rem)/1 var(--type); letter-spacing:-.065em;
+  color:var(--ink); margin:0; text-wrap:balance; overflow-wrap:break-word;
+}
+html[data-whs-glass] #main .whs-page-lead>p:not(.kicker):not(.whs-eyebrow) {
+  color:var(--muted); font-size:clamp(.95rem,1.7vw,1.16rem); max-width:58ch; line-height:1.6;
+}
+.whs-eyebrow { font:780 .71rem/1.4 var(--type); text-transform:uppercase; letter-spacing:.14em; }
+html[data-whs-glass] #main .sports-title { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+html[data-whs-glass] .sports-title>img { grid-column:2; grid-row:1; width:clamp(3.7rem,13vw,8rem); aspect-ratio:1; object-fit:cover; box-shadow:0 8px 20px #2a1b4450; }
+html[data-whs-glass] .sports-title>div { grid-column:1; grid-row:1; min-width:0; }
+html[data-whs-glass] :is(.events-hub,.athletics) nav {
+  gap:.35rem; width:fit-content; max-width:100%; flex-wrap:wrap; margin:1.25rem 0 2rem;
+  padding:.3rem; border:1px solid var(--rim); border-radius:1.25rem; background:var(--glass);
+}
+html[data-whs-glass] :is(.events-hub,.athletics) nav a { display:inline-flex; align-items:center; min-height:44px; border:0; border-radius:999px; padding:.4rem .9rem; color:var(--accent); }
+html[data-whs-glass] :is(.events-hub,.athletics) nav a:is(:hover,[aria-current]) { background:color-mix(in srgb,var(--accent) 15%,transparent); }
+html[data-whs-glass] #main :is(.display,.events-hub h2,.athletics h2,.fixture h3,.fixture-row h4,.tl-title) { font-family:var(--type); letter-spacing:-.035em; }
+html[data-whs-glass] #main :is(.events-hub h2,.athletics h2) { font-weight:800; }
+html[data-whs-glass] #main :is(.card,.fixture,.team-card,.tl-item,.break-box,#event-list a,#whs-saved) {
+  background:var(--glass); border:1px solid var(--rim); border-radius:clamp(.95rem,2vw,1.55rem);
+  box-shadow:inset 0 1px 0 var(--shine),var(--lift);
+}
+html[data-whs-glass] #main :is(.fixture,.team-card,.fixture-row h4,.next-fixture,.panel-head time) { color:var(--ink); }
+html[data-whs-glass] .tl { --tl-top:3.85rem; --tl-card:var(--glass-strong); --tl-card2:var(--glass); --tl-line:var(--rim); --tl-ink:var(--ink); --tl-muted:var(--muted); --tl-head-bg:var(--glass-strong); --tl-gold:var(--accent); }
+html[data-whs-glass] .tl-month h3 { border-radius:.75rem; padding:.85rem .75rem; }
+html[data-whs-glass] .tl-list { gap:.8rem; }
+html[data-whs-glass] .tl-item.is-today { border-color:var(--tl-accent)!important; }
+html[data-whs-glass] .tl-cal,html[data-whs-glass] .tl-filters button { min-height:44px; }
+html[data-whs-glass] .team-poster { color:#fff; background:radial-gradient(ellipse at 95% 120%,#176051,transparent 70%),linear-gradient(130deg,#542483,#2b1948); }
+html[data-whs-glass] .team-card :is(time,p) { color:var(--muted); }
+html[data-whs-glass] .team-card details { border-color:var(--rim); }
+html[data-whs-glass] .team-card summary { color:var(--accent); padding-block:.3rem; }
+html[data-whs-glass] .level-picker { min-height:39px; border-radius:.8rem; }
+html[data-whs-glass] #main .commencement-card {
+  background:radial-gradient(ellipse at 95% 35%,#543080,transparent 65%),linear-gradient(140deg,#211233,#241d3c 68%,#143c32);
+  color:#fcf5ff; border-color:#8967a7; border-radius:clamp(1.4rem,3vw,2.25rem);
+  box-shadow:var(--lift); padding:clamp(1.2rem,4.5vw,3.5rem);
+}
+html[data-whs-glass] #main .commencement-card :is(h2,.grad-clock,time,[class*="text-white"],[class*="muted"]) { color:#fcf5ff; }
+html[data-whs-glass] #main .commencement-card [class*="bg-white/"],
+html[data-whs-glass] .commencement-card .grad-clock span { background:#ffffff20; color:#fff; border-color:#fff5; border-radius:1rem; }
+html[data-whs-glass] .commencement-card .grad-clock b { color:#fff; font-family:var(--type); }
+html[data-whs-glass] #main :is(.btn-purple,.btn-outline) { border-radius:999px; min-height:44px; }
+html[data-whs-glass] #main form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {
+  border-radius:1rem; border-color:var(--rim); background:var(--glass-strong); color:var(--ink); min-height:44px;
+}
+html[data-whs-glass] #main :is(.feature-surface,.surface-purple:not(.commencement-card)) {
+  background:linear-gradient(145deg,var(--glass-strong),var(--glass)); border-color:var(--rim); border-radius:1.5rem; color:var(--ink);
+}
+html[data-whs-glass] #main .surface-purple:not(.commencement-card) [class*="text-white"] { color:var(--ink); }
+html[data-whs-glass] #main :is(.live-lightbox,#welcome) { border-radius:1.65rem; border:1px solid var(--rim); }
+html[data-whs-glass] .whs-home .mast { border-radius:2.35rem; }
+html[data-whs-glass] .senior-hub .whs-shelf { margin-block-start:clamp(1.55rem,4vw,3.2rem); }
+html[data-whs-glass] .whs-tile { box-shadow:inset 0 1px 0 #ffffff55,var(--lift)!important; }
+html[data-whs-glass] .poster { border-radius:1rem 1rem 0 0; }
+html[data-whs-glass] .digest { color:var(--ink); }
+
+#whs-find {
+  border:1px solid var(--rim); border-radius:1.7rem; padding:0; width:min(35rem,calc(100vw - 1.5rem));
+  max-height:82dvh; margin:min(15vh,6rem) auto auto; background:var(--glass-strong); color:var(--ink);
+  box-shadow:inset 0 1px 0 var(--shine),0 28px 80px #160c3055;
+}
+#whs-find::backdrop { background:#160c305c; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.whs-find-panel { padding:1rem; }
+.whs-find-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.whs-find-head h2 { margin:0; font:800 1.25rem/1.2 var(--type); letter-spacing:-.035em; }
+.whs-find-close { min-width:44px; min-height:44px; font-size:1.45rem; border-radius:50%; border:1px solid var(--rim); }
+.whs-find-panel input { width:100%; margin:.7rem 0 .55rem; padding:.6rem .8rem; min-height:46px; border:1px solid var(--rim); background:var(--glass); color:var(--ink); border-radius:1rem; }
+.whs-find-panel p { color:var(--muted); font-size:.85rem; margin:.2rem .15rem; }
+.whs-find-list { list-style:none; display:grid; gap:.15rem; margin:0; padding:.2rem 0; }
+.whs-find-list li[hidden] { display:none; }
+.whs-find-list a { display:flex; align-items:center; min-height:44px; padding:.45rem .65rem; border-radius:.75rem; color:var(--ink); font-weight:650; }
+.whs-find-list a:is(:hover,:focus-visible) { background:color-mix(in srgb,var(--accent) 13%,transparent); }
+#whs-find kbd { font:inherit; color:var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root) { animation:whs-glass-out 155ms ease-out both; }
+  ::view-transition-new(root) { animation:whs-glass-in 250ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes whs-glass-out { to { opacity:0; } }
+  @keyframes whs-glass-in { from { opacity:0; } }
+  #whs-find[open] { animation:whs-find-in 210ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes whs-find-in { from { opacity:0; transform:translateY(-8px) scale(.98); } }
+  html[data-whs-glass] :is(.btn-purple,.btn-outline,.tl-cal,.level-picker,.icon-btn) { transition:background-color 160ms ease, border-color 160ms ease, transform 160ms var(--whs-ease); }
+  html[data-whs-glass] :is(.btn-purple,.btn-outline,.tl-cal,.icon-btn):active { transform:scale(.97); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-whs-glass] :is(.card-hover,.icon-btn,.whs-tile,.btn-purple,.btn-outline,.live-lightbox,.mast,.tl-item) { animation:none!important; transition:none!important; }
+}
+@media (min-width:1024px) { html[data-whs-glass] .whs-dock { display:none; } }
+@media (max-width:1023px) {
+  html[data-whs-glass] #main { padding-bottom:calc(5rem + env(safe-area-inset-bottom)); }
+  html[data-whs-glass] footer { padding-bottom:calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width:580px) {
+  html[data-whs-glass] #main { --shell:min(93%,78rem); }
+  html[data-whs-glass] #main .whs-page-lead { min-height:10.5rem; }
+  html[data-whs-glass] #main .whs-page-lead h1 { font-size:clamp(2.05rem,9vw,3.5rem); }
+  html[data-whs-glass] #main .sports-title { gap:.5rem; }
+  html[data-whs-glass] .team-card { min-width:0; }
+}
+html[data-whs-glass] #main>article.wrap { width:var(--shell); max-width:none; margin-inline:auto; padding-inline:0; }
+html[data-whs-glass] #main>article.wrap>.whs-page-lead { margin-block-end:clamp(1.25rem,4vw,2.8rem); }
+html[data-whs-glass] #main>.wrap#live-post { margin-top:1.15rem; padding:clamp(1.2rem,4vw,2.75rem); border-radius:1.65rem; border:1px solid var(--rim); background:var(--glass); box-shadow:var(--lift); }
+html[data-whs-glass] #main .whs-page-lead .chip { margin-bottom:.6rem; }
+html[data-whs-glass] #main .whs-page-lead .deck { margin-top:.8rem; }
+html[data-whs-glass] .team-poster .level-picker:focus-visible { outline-color:#fff2a4; }
+@media (prefers-contrast:more) {
+  :root[data-whs-glass] { --rim:#716184; --glass:#fff; }
+  :root[data-whs-glass][data-theme=dark] { --rim:#a995bd; --glass:#20192c; }
+}

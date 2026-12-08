@@ -1,7 +1,7 @@
 (() => {
-  let mode = 'dark';
+  let mode = 'light';
   try {
-    if (localStorage.getItem('demo-theme') === 'light') mode = 'light';
+    if (localStorage.getItem('demo-theme') === 'dark') mode = 'dark';
   } catch {}
   document.documentElement.dataset.theme = mode;
   document.documentElement.classList.toggle('dark', mode === 'dark');

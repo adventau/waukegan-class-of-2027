@@ -55,3 +55,15 @@ welcome.addEventListener('cancel', event => event.preventDefault());
 welcome.addEventListener('close', () => {
   try { localStorage.setItem('whs-welcome-complete','yes'); } catch {}
 });
+
+// Game-day display uses Chicago dates and never invents live scores.
+function renderGameDay(){
+  const date=dayFormat.format(new Date());
+  const gamesToday=[];
+  for(const [level,store] of [['Varsity',typeof teamFixtures==='undefined'?{}:teamFixtures],['JV',typeof jvFixtures==='undefined'?{}:jvFixtures]]) for(const [team,fixtures] of Object.entries(store)) for(const game of fixtures) if(game[0]===date) gamesToday.push({level,team,game});
+  let board=document.getElementById('game-day-board');
+  if(!gamesToday.length){board?.remove();return;}
+  if(!board){board=document.createElement('section');board.id='game-day-board';board.setAttribute('aria-labelledby','game-day-title');document.querySelector('main')?.prepend(board);}
+  board.innerHTML='<div class="game-day-head"><h2 id="game-day-title">Bulldogs game day</h2><a href="/sports/">All sports</a></div><div class="game-day-grid">'+gamesToday.map(({level,team,game})=>'<article><small>'+escapeText(team.replaceAll('-',' ')+' · '+level)+'</small><h3>'+escapeText(game[1])+'</h3><div class="game-day-score">— <span>:</span> —</div><p>Scheduled · '+escapeText(game[2])+'</p><p class="game-day-note">Live scores not available yet</p></article>').join('')+'</div>';
+}
+renderGameDay();setInterval(renderGameDay,60000);
