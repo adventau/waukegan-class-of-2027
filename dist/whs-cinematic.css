@@ -49,15 +49,15 @@
   background:radial-gradient(circle at 60% 35%,#b67fff80,transparent 59%),radial-gradient(circle at 25% 60%,#64e6bd66,transparent 58%);
 }
 .whs-orbit-face {
-  position:relative; width:70%; aspect-ratio:1; border-radius:50%; overflow:hidden;
-  border:1px solid #fff8; box-shadow:0 12px 40px #160c2990,inset 0 0 0 4px #ffffff25;
-  background:#321d52; transform:perspective(700px) rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 7deg));
+  position:relative; width:78%; aspect-ratio:1; background:transparent;
+  transform:perspective(700px) rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 7deg));
 }
-.whs-orbit-face img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.whs-orbit-face img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 12px 18px #160c2990); }
 .whs-orbit-face::after {
-  position:absolute; content:""; inset:-6%;
-  background:linear-gradient(136deg,transparent 30%, #fff5 43%, #e5caff70 50%, transparent 64%);
-  transform:translateX(-105%); pointer-events:none;
+  position:absolute; content:""; inset:0;
+  background:linear-gradient(130deg,transparent 42%,#f8eaff5e 49%,transparent 56%) -100% 0 / 240% 100% no-repeat;
+  mask:url("/images/bulldog-mascot.webp") center / contain no-repeat;
+  pointer-events:none;
 }
 .whs-orbit-tag {
   position:absolute; z-index:1; bottom:7%; right:0; display:flex; align-items:center; gap:.45rem;
@@ -123,7 +123,7 @@
   @keyframes whs-emblem-in { from { opacity:0; transform:translateY(28px) scale(.87) rotate(-7deg); } }
   @keyframes whs-ring-one { from { opacity:0; transform:rotate(-66deg) scale(.67,.48); } }
   @keyframes whs-ring-two { from { opacity:0; transform:rotate(68deg) scale(.73,.52); } }
-  @keyframes whs-surface-sweep { 85%,100% { transform:translateX(105%); } }
+  @keyframes whs-surface-sweep { from { background-position:110% 0; } 85%,100% { background-position:-100% 0; } }
 }
 @media(prefers-reduced-motion:reduce) {
   html[data-whs-glass] { scroll-behavior:auto; }

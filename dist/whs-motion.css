@@ -96,9 +96,8 @@ body > header :is(a, button):focus-visible, .whs-dock a:focus-visible {
   aspect-ratio: 1;
   margin-block: auto;
   pointer-events: none;
-  background: url("/images/seniors-emblem.webp") center / contain no-repeat;
-  mask-image: radial-gradient(circle closest-side,#000 90%,transparent 100%);
-  opacity: .31;
+  background: url("/images/bulldog-mascot.webp") center / contain no-repeat;
+  opacity: .26;
 }
 .whs-home .mast .school-name { color: #f4d288; font-size: clamp(.67rem, 1.4vw, .9rem); }
 .whs-home .mast h1 { font: 800 clamp(2.5rem,7vw,6.7rem)/.99 system-ui,sans-serif; letter-spacing: -.07em; }
