@@ -39,6 +39,13 @@
     if (label) body.append(element('p',label,'sport-eyebrow'));
     body.append(element(kind === 'main' ? 'h3' : 'h4',name));
     body.append(element('p',[kind === 'main' ? shortDate.format(date) : '',start || 'Time pending',venue || 'Venue pending'].filter(Boolean).join(' · '),'sport-meta'));
+    if (iso >= today && window.whsPlans) {
+      const actions = element('div','','whsp-game-actions');
+      const division = (groups[group].find(([key])=>key===team.value)?.[1] || '')+' · '+level.value;
+      actions.append(window.whsPlans.makeSave(
+        {title:name,date:iso,path:'/sports/#'+id,meta:[division,start,venue].filter(Boolean).join(' · ')},'Save game'));
+      body.append(actions);
+    }
     item.append(time,body);
     return item;
   }

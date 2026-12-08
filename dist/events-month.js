@@ -98,6 +98,9 @@
     }
     const ico = el('button','Download calendar event'); ico.type = 'button'; ico.addEventListener('click',()=>download(e));
     actions.append(ico);
+    if (e.end >= today && window.whsPlans) actions.append(window.whsPlans.makeSave(
+      {title:e.title, date:e.start, path:'/events/#'+e.id, meta:'School event'},'Save event'));
+
     const range = calendarRange(e);
     if (range.end) {
       const query = new URLSearchParams({action:'TEMPLATE',text:e.title,dates:range.start+'/'+range.end,details:e.notes});
