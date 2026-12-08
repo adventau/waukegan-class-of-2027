@@ -1,0 +1,19 @@
+.whs-agenda {width:min(calc(100% - 2rem),54rem);}
+.cards-intro {margin-bottom:clamp(.9rem,3vw,1.7rem);}
+.cards-intro h1 {font:850 clamp(2.8rem,9vw,5rem)/1 var(--type);letter-spacing:-.083em;margin:.22rem 0;}
+.event-stage {display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.35fr);border:1px solid var(--rim);border-radius:clamp(1.1rem,3vw,1.9rem);overflow:hidden;background:var(--glass);box-shadow:inset 0 1px 0 var(--shine),var(--lift);touch-action:pan-y;}
+.event-date {background:radial-gradient(ellipse at 95% 100%,#33756775,transparent 74%),linear-gradient(138deg,#27183d,#503673);padding:clamp(1rem,4vw,2rem);color:#fff;display:flex;flex-direction:column;justify-content:center;}
+.event-date .agenda-kicker {color:#ebd7ff;}
+.event-day {font:850 clamp(3.25rem,12vw,7rem)/.95 var(--type);letter-spacing:-.1em;margin:.38rem 0;}
+.event-date h2 {color:#fff;font-weight:740;font-size:clamp(.92rem,2.5vw,1.2rem);line-height:1.2;}
+.event-stage-list {padding:clamp(.7rem,3vw,1.45rem);align-self:center;min-width:0;}
+.event-stage-list .agenda-row:last-child {border-bottom:0;}
+.event-stage-list .agenda-row>details>summary {grid-template-columns:minmax(0,1fr) 16px;min-height:50px;padding:.7rem .35rem;}
+.event-stage-list .agenda-row summary time {display:none;}
+.event-stage-list .agenda-detail {padding:.35rem .35rem .7rem;}
+.deck-empty {color:var(--muted);font-size:.9rem;}
+.deck-controls {display:flex;justify-content:space-between;gap:.4rem;margin-top:.75rem;}
+.deck-controls button {background:var(--glass);color:var(--accent);border:1px solid var(--rim);border-radius:999px;min-height:44px;padding:.35rem .85rem;cursor:pointer;font-size:.83rem;font-weight:740;}
+.deck-controls button:hover {background:var(--glass-strong);}
+.deck-controls button[aria-disabled=true] {opacity:.44;cursor:default;}
+@media(max-width:580px){.event-stage{grid-template-columns:minmax(0,1fr)}.event-date {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;justify-content:start;align-items:center;}.event-day{grid-row:span 2;grid-column:1;margin:0}.event-date .agenda-kicker{grid-column:2;grid-row:1;align-self:end}.event-date h2{grid-column:2;grid-row:2;align-self:start}.event-stage-list{align-self:auto}}
