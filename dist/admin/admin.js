@@ -65,27 +65,26 @@ async function refreshCounts() {
 // ---------------- Overview ----------------
 views.overview = async () => {
   const { o, n } = await refreshCounts();
-  const v = await call('/api/admin/visits?days=7').catch(() => null);
-  if ((location.hash.slice(1)||'overview').split('/')[0] !== 'overview') return;
-  const allOk = Object.values(o.checks).every(c => c.ok);
-  const inbox = o.counts.filter(c => c.type !== 'photo' && ['pending','new'].includes(c.status)).reduce((a,c)=>a+c.n,0);
-  const map = Object.fromEntries((v?.daily || []).map(d=>[d.day,d.n]));
-  const days = Array.from({length:7},(_,i)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date(Date.now()-(6-i)*86400000)));
-  const max = Math.max(1,...days.map(d=>map[d]||0));
-  panel.innerHTML = `<div class="ops-topline"><div><div class="ops-kicker">01 / Command Directorate</div><h1>Operational overview</h1></div><span class="pill ${allOk?'ok':'bad'}">${allOk?'System checks passed':'Attention required'}</span><button class="btn" id="ops-refresh" type="button">Refresh telemetry</button></div>
+  const allOk = Object.values(o.checks).every((c) => c.ok);
+  panel.innerHTML = `<h1>Overview</h1>
   <div class="grid g4" style="margin:16px 0">
-  ${[['01',o.visitsToday,'Page views today','#visits'],['02',n('photo',['pending']),'Photos awaiting review','#photos'],['03',inbox,'New submissions','#inbox'],['04',o.errors24h,'Errors / 24h','#errors']].map(([code,value,label,url])=>`<a class="card stat" href="${url}" style="text-decoration:none;color:inherit"><span class="ops-kicker">Metric / ${code}</span><b>${Number(value||0).toLocaleString()}</b>${label}</a>`).join('')}</div>
-  <div class="grid g2"><section class="card stack"><div class="row between"><h2>Traffic intelligence / 7 days</h2><a href="#visits" class="muted small">Full analysis</a></div>
-  ${v?`<div class="ops-chart" role="img" aria-label="${esc(days.map(d=>d+': '+(map[d]||0)+' page views').join('; '))}">${days.map(d=>`<span title="${day(d)}: ${map[d]||0}" style="height:${Math.max(1,(map[d]||0)/max*100)}%"></span>`).join('')}</div><div class="row between muted small"><span>${day(days[0])}</span><span>${day(days[6])}</span></div>`:'<p class="muted">Traffic telemetry unavailable.</p>'}
-  <p class="muted small">Anonymous page views, not simultaneous visitors.</p></section>
-  <section class="card stack"><div class="row between"><h2>System telemetry</h2><span class="muted small"><span class="ops-pulse"></span>Auto refresh / 30s</span></div>${statusRows(o)}</section></div>
-  <div class="grid g2" style="margin-top:14px"><section class="card stack"><h2>Operational controls</h2><div class="ops-actions"><a class="btn" href="#content/news">Publish announcement</a><a class="btn" href="#content/events">Manage calendar</a><a class="btn" href="#content/games">Game schedules</a><a class="btn" href="#switches">Banner &amp; form controls</a><a class="btn" href="#photos">Review photos</a><a class="btn" href="#inbox">Review inbox</a></div></section><section class="card stack"><h2>Deployment intelligence</h2><div class="row between"><span>Reported revision</span><code>${esc(o.deploy?.commit?.slice(0,12)||'Unavailable')}</code></div><p class="muted small">Full deployment history is available in the hosting dashboard.</p><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Open hosting dashboard</a></section></div>`;
-  $('#ops-refresh')?.addEventListener('click',()=>views.overview().catch(fail));
+    <a class="card stat" href="#photos" style="text-decoration:none;color:inherit"><b>${n('photo', ['pending'])}</b>Photos to review</a>
+    <a class="card stat" href="#inbox" style="text-decoration:none;color:inherit"><b>${o.counts.filter((c) => c.type !== 'photo' && ['pending', 'new'].includes(c.status)).reduce((a, c) => a + c.n, 0)}</b>Inbox · new</a>
+    <a class="card stat" href="#visits" style="text-decoration:none;color:inherit"><b>${o.visitsToday}</b>Page views today</a>
+    <a class="card stat" href="#errors" style="text-decoration:none;color:inherit"><b>${o.errors24h}</b>Errors · 24h</a>
+  </div>
+  <div class="card stack">
+    <div class="row between"><h2 style="margin:0">System status</h2><span class="pill ${allOk ? 'ok' : 'bad'}">${allOk ? 'All systems operational' : 'Needs attention'}</span></div>
+    ${statusRows(o)}
+  </div>
+  <div class="card stack" style="margin-top:14px">
+    <h2 style="margin:0">Shortcuts</h2>
+    <div class="row"><a class="btn" href="#switches">Turn things on or off</a><a class="btn" href="#content/news">Write a news post</a><a class="btn" href="#content/events">Edit events</a><a class="btn" href="/" target="_blank" rel="noopener">Open the site ↗</a></div>
+  </div>`;
 };
-
 function statusRows(o) {
   const row = (label, c, okText, badText) => `<div class="row between"><span>${label}</span><span class="pill ${c.ok ? 'ok' : 'bad'}">${c.ok ? okText : badText}</span></div>`;
-  return row('Admin API', { ok: true }, 'Responding', 'Unavailable') +
+  return row('Website', { ok: true }, 'Online', 'Down') +
     row('Database (forms, visits, switches)', o.checks.database, `Working · ${o.checks.database.ms ?? '?'} ms`, 'Not responding') +
     row('Photo storage', o.checks.fileStorage, `Working · ${o.checks.fileStorage.ms ?? '?'} ms`, 'Not responding') +
     row('Admin password', o.checks.adminPassword, 'Set', 'Too short — make it at least 12 characters') +
@@ -407,12 +406,7 @@ views.errors = async () => {
   refreshCounts().catch(() => {});
 };
 
-const sidebarToggle = $('#sidebar-toggle');
-function setSidebar(collapsed){document.body.classList.toggle('ops-collapsed',collapsed);sidebarToggle?.setAttribute('aria-expanded',String(!collapsed));try{localStorage.setItem('whs-ops-collapsed',String(collapsed))}catch{}}
-try{setSidebar(localStorage.getItem('whs-ops-collapsed')==='true')}catch{}
-sidebarToggle?.addEventListener('click',()=>setSidebar(!document.body.classList.contains('ops-collapsed')));
 show();
-setInterval(()=>{if(!document.hidden && (location.hash.slice(1)||'overview')==='overview')views.overview().catch(()=>{});},30000);
 
 // Header clock (Chicago time) and link status.
 const clockEl = $('#clock');

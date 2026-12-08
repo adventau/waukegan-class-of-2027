@@ -7,14 +7,13 @@
 <meta name="theme-color" content="#04070a">
 <title>WHS27 Console</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/admin/admin.css?v=ops2">
-<script defer src="/admin/admin.js?v=ops2"></script>
-<link rel="stylesheet" href="/whs-admin-glass.css?v=20261207">
+<link rel="stylesheet" href="/admin/admin.css?v=cap">
+<script defer src="/admin/admin.js?v=cap"></script>
 </head>
 <body>
 <a class="skip" href="#panel">Skip to content</a>
 <header class="top">
-  <div class="ops-brand"><button class="btn ghost" id="sidebar-toggle" type="button" aria-controls="ops-nav" aria-expanded="true" aria-label="Toggle navigation"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h18v14H3zM9 5v14"/></svg></button><a class="brand" href="/admin/"><span class="ops-mark" aria-hidden="true">27</span><span class="ops-brandtext"><b>WHS27 / OPERATIONS</b><small>AUTHORIZED ADMINISTRATION</small></span></a></div>
+  <a class="brand" href="/admin/"><span><b>WHS27 Console</b><small>admin</small></span></a>
   <div class="top-actions">
     <span class="clock" aria-hidden="true"><span class="dot"></span>Chicago <b id="clock">--:--:--</b></span>
     <a class="btn ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
@@ -22,19 +21,19 @@
   </div>
 </header>
 <div class="layout">
-  <nav class="tabs" id="ops-nav" aria-label="Admin sections"><div class="nav-heading">01 / COMMAND</div>
-    <a href="#overview" data-tab="overview"><span class="nav-code">01</span><span class="nav-label">Command overview</span></a>
-    <a href="#photos" data-tab="photos"><span class="nav-code">02</span><span class="nav-label">Photo review</span> <span class="count" data-count="photo"></span></a>
-    <a href="#inbox" data-tab="inbox"><span class="nav-code">03</span><span class="nav-label">Submission inbox</span> <span class="count" data-count="inbox"></span></a>
-    <div class="nav-heading">02 / INTELLIGENCE</div><a href="#visits" data-tab="visits"><span class="nav-code">04</span><span class="nav-label">Traffic analysis</span></a>
-    <div class="nav-heading">03 / SITE CONTROL</div><a href="#switches" data-tab="switches"><span class="nav-code">05</span><span class="nav-label">Site controls</span></a>
-    <a href="#content" data-tab="content"><span class="nav-code">06</span><span class="nav-label">Content management</span></a>
-    <div class="nav-heading">04 / SYSTEM</div><a href="#errors" data-tab="errors"><span class="nav-code">07</span><span class="nav-label">Health &amp; error logs</span> <span class="count warn" data-count="errors"></span></a>
+  <nav class="tabs" aria-label="Admin sections">
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#photos" data-tab="photos">Photos <span class="count" data-count="photo"></span></a>
+    <a href="#inbox" data-tab="inbox">Inbox <span class="count" data-count="inbox"></span></a>
+    <a href="#visits" data-tab="visits">Traffic</a>
+    <a href="#switches" data-tab="switches">Switches</a>
+    <a href="#content" data-tab="content">Content</a>
+    <a href="#errors" data-tab="errors">Status &amp; logs <span class="count warn" data-count="errors"></span></a>
   </nav>
   <main id="panel" tabindex="-1" aria-live="polite"><p class="muted">Loading…</p></main>
 </div>
 <footer class="statusbar" aria-hidden="true">
-  <span>host <b>whs27.com</b></span><span>session <b>admin</b></span><span id="sb-status">network <b>checking</b></span>
+  <span>host <b>whs27.com</b></span><span>session <b>encrypted</b></span><span id="sb-status">link <b>online</b></span>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>

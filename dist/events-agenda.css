@@ -1,3 +1,23 @@
+/* Preview design tokens, scoped to Events so production navigation stays unchanged. */
+body:has(.whs-agenda) {
+  background:radial-gradient(ellipse at 10% 0%,#d8c6f7,transparent 45rem),radial-gradient(ellipse at 100% 15%,#cceddf,transparent 34rem),#f4f2fa;
+}
+[data-theme=dark] body:has(.whs-agenda) {
+  background:radial-gradient(ellipse at 10% 0%,#382356,transparent 45rem),radial-gradient(ellipse at 100% 15%,#15372e,transparent 34rem),#110e1b;
+}
+.whs-agenda {
+  --type:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --glass:rgba(255,255,255,.76); --glass-strong:#fcfbff;
+  --rim:rgba(80,48,112,.22); --accent:#502883;
+  --scene-ease:cubic-bezier(.2,.7,.25,1);
+  font-family:var(--type);
+}
+[data-theme=dark] .whs-agenda {
+  --glass:rgba(34,28,50,.89); --glass-strong:#272035;
+  --rim:rgba(215,192,244,.24); --accent:#dfc8ff;
+}
+.whs-agenda :is(a,button,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@keyframes whs-feature-rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 
 .whs-agenda {
   width:min(92%,58rem); margin:0 auto; padding:clamp(1.6rem,4.8vw,3.9rem) 0 clamp(2.2rem,6vw,5rem);

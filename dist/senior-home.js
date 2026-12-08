@@ -24,15 +24,24 @@ function updateCalendar(now, today) {
     const hour = Number(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Chicago'}).format(noon));
     target = noon.getTime() - hour * 3600000;
   }
-  const list = document.querySelector('#event-list');
+  const list = document.querySelector('#home-event-rows');
   list.replaceChildren();
-  for (const event of upcoming.slice(0,3)) {
-    const [start,title,url] = event;
-    const i = new Date(start).getUTCMonth() % 4;
-    const isGame = games.includes(event);
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'});
+  const weekday = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long'});
+  const timed = upcoming.find(e=>e[0]===today && /\b\d{1,2}(?::\d{2})?\s*(AM|PM)\b/i.test(e[3]||''));
+  const lead = timed || upcoming.find(e=>e[0]>today) || upcoming[0];
+  const featured = lead ? [lead,...upcoming.filter(e=>e!==lead)].slice(0,3) : [];
+  for (const [index,event] of featured.entries()) {
+    const [start,name,url,note] = event;
+    const date = new Date(start+'T12:00:00Z');
+    const display = Object.fromEntries(parts.formatToParts(date).map(({type,value})=>[type,value]));
+    const title = name==='SPIRIT WEEK' ? 'Spirit Week' : name;
     const card = document.createElement('a');
     card.href = url;
-    card.innerHTML = '<div class="poster tone-'+i+'" aria-hidden="true"><i>'+(isGame ? '🏀' : '◇')+'</i><b>'+escapeText(title)+'</b></div><div class="event-info"><time datetime="'+start+'">'+longDate.format(new Date(start+'T12:00:00Z'))+'</time><h3>'+escapeText(title)+'</h3><p>'+escapeText(event[3] || '')+'</p><strong>View details</strong></div>';
+    card.className = 'home-event-row'+(index===0?' stage-feature':'');
+    if(index===0) {
+      card.innerHTML = '<span class="stage-event-copy"><span class="stage-kicker">'+(start===today?'Happening today':'Featured event')+'</span><span class="stage-event-title">'+escapeText(title)+'</span><span class="stage-event-note">'+escapeText([longDate.format(date),note].filter(Boolean).join(' · '))+'</span><span class="stage-event-cta">Event details <span aria-hidden="true">↗</span></span></span><time datetime="'+escapeText(start)+'" class="stage-event-date" aria-hidden="true"><span>'+escapeText(display.month)+'</span><strong>'+escapeText(display.day)+'</strong></time>';
+    } else card.innerHTML = '<time datetime="'+escapeText(start)+'" aria-label="'+escapeText(longDate.format(date))+'" class="home-event-date"><span>'+escapeText(display.month)+'</span><strong>'+escapeText(display.day)+'</strong></time><span class="home-event-info"><span class="home-event-title">'+escapeText(title)+'</span><span class="home-event-meta">'+escapeText([weekday.format(date),note].filter(Boolean).join(' · '))+'</span></span><span class="home-event-next" aria-hidden="true">›</span>';
     list.append(card);
   }
   if (!upcoming.length) list.textContent = 'New event dates are pending.';
